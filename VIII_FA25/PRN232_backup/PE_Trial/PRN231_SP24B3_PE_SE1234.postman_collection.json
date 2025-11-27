@@ -1,0 +1,729 @@
+{
+	"info": {
+		"_postman_id": "0edd5bb5-f3d4-4cb1-95de-84df4f008056",
+		"name": "PRN231_SP24B3_PE_SE1234",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49599897",
+		"_collection_link": "https://nguyenduynammm0701-4179799.postman.co/workspace/Nam-Nguy%E1%BB%85n's-Workspace~dfee901d-8520-430e-8eb6-6f2fc5114eac/collection/49599897-0edd5bb5-f3d4-4cb1-95de-84df4f008056?action=share&source=collection_link&creator=49599897"
+	},
+	"item": [
+		{
+			"name": "/api/Accounts/Login Failed",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 401\", function () {\r",
+							"    pm.response.to.have.status(401);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userName\": \"ffats\",\n  \"passphrase\": \"staff@123\"\n}",
+					"options": {
+						"raw": {
+							"headerFamily": "json",
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Accounts/Login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Accounts",
+						"Login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/api/Accounts/Login Success",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let token = pm.response.text();\r",
+							"pm.collectionVariables.set(\"bearerToken\", token);\r",
+							"console.log(\"Saved JWT:\", token);\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"userName\": \"staff\",\n  \"passphrase\": \"staff@123\"\n}",
+					"options": {
+						"raw": {
+							"headerFamily": "json",
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Accounts/Login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Accounts",
+						"Login"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userName\": \"string\",\n  \"passphrase\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/Accounts/Login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Accounts",
+								"Login"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "/api/Song",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Song",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Song"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/Song",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Song"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n  {\n    \"songID\": 8823,\n    \"title\": \"LQDUhbkpG GUTmXGmhMx\\rJpFxMIoHqZ GIoK Bez NATqXPlkV\",\n    \"duration\": 4,\n    \"albumID\": 2919,\n    \"album\": {\n      \"albumID\": 1213,\n      \"title\": \"string\",\n      \"artist\": \"string\",\n      \"releaseDate\": \"2015-07-19\",\n      \"songs\": [\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        },\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        }\n      ]\n    }\n  },\n  {\n    \"songID\": 6273,\n    \"title\": \"Au UGLauRzANKMi\\rSutTIuzFSe　UKGnIZlQXMs\",\n    \"duration\": 9,\n    \"albumID\": 2689,\n    \"album\": {\n      \"albumID\": 9392,\n      \"title\": \"string\",\n      \"artist\": \"string\",\n      \"releaseDate\": \"1992-06-07\",\n      \"songs\": [\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        },\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        }\n      ]\n    }\n  }\n]"
+				}
+			]
+		},
+		{
+			"name": "/api/Song",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let responseData = pm.response.json();\r",
+							"pm.collectionVariables.set(\"songID\", responseData.songID);\r",
+							"console.log(\"Saved ID:\", responseData.songID);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Add Songg\",\n  \"duration\": 181,\n  \"albumID\": 1\n}",
+					"options": {
+						"raw": {
+							"headerFamily": "json",
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Song",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Song"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"songID\": 7884,\n  \"title\": \"UhOoYURB　SWEMCUHnqj QhciEli\",\n  \"duration\": 6,\n  \"albumID\": 3836,\n  \"album\": {\n    \"albumID\": 9894,\n    \"title\": \"string\",\n    \"artist\": \"string\",\n    \"releaseDate\": \"2015-07-16\",\n    \"songs\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      }\n    ]\n  }\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/Song",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Song"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"songID\": 7884,\n  \"title\": \"UhOoYURB　SWEMCUHnqj QhciEli\",\n  \"duration\": 6,\n  \"albumID\": 3836,\n  \"album\": {\n    \"albumID\": 9894,\n    \"title\": \"string\",\n    \"artist\": \"string\",\n    \"releaseDate\": \"2015-07-16\",\n    \"songs\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      }\n    ]\n  }\n}"
+				}
+			]
+		},
+		{
+			"name": "/api/Song/:id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"    pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"songID\": \"{{songID}}\",\n  \"title\": \"New Song\",\n  \"duration\": 200,\n  \"albumID\": 2\n}",
+					"options": {
+						"raw": {
+							"headerFamily": "json",
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/Song/:id",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Song",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{songID}}"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"songID\": 7884,\n  \"title\": \"UhOoYURB　SWEMCUHnqj QhciEli\",\n  \"duration\": 6,\n  \"albumID\": 3836,\n  \"album\": {\n    \"albumID\": 9894,\n    \"title\": \"string\",\n    \"artist\": \"string\",\n    \"releaseDate\": \"2015-07-16\",\n    \"songs\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      }\n    ]\n  }\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/Song/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Song",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "/api/Song/:id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Song/:id",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Song",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{songID}}"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/Song/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Song",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"songID\": 7884,\n  \"title\": \"UhOoYURB　SWEMCUHnqj QhciEli\",\n  \"duration\": 6,\n  \"albumID\": 3836,\n  \"album\": {\n    \"albumID\": 9894,\n    \"title\": \"string\",\n    \"artist\": \"string\",\n    \"releaseDate\": \"2015-07-16\",\n    \"songs\": [\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      },\n      {\n        \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n      }\n    ]\n  }\n}"
+				}
+			]
+		},
+		{
+			"name": "/api/Song/:id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"    pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/Song/:id",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Song",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{songID}}"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/Song/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Song",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "/api/Song/Search",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/Song/Search?$filter=Duration ge 180 and Duration le 181",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"Song",
+						"Search"
+					],
+					"query": [
+						{
+							"key": "$filter",
+							"value": "Duration ge 180 and Duration le 181"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "OK",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json;odata.metadata=minimal;odata.streaming=true"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer <token>",
+								"description": "Added as a part of security scheme: bearer"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/Song/Search",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"Song",
+								"Search"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n  {\n    \"songID\": 8823,\n    \"title\": \"LQDUhbkpG GUTmXGmhMx\\rJpFxMIoHqZ GIoK Bez NATqXPlkV\",\n    \"duration\": 4,\n    \"albumID\": 2919,\n    \"album\": {\n      \"albumID\": 1213,\n      \"title\": \"string\",\n      \"artist\": \"string\",\n      \"releaseDate\": \"2015-07-19\",\n      \"songs\": [\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        },\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        }\n      ]\n    }\n  },\n  {\n    \"songID\": 6273,\n    \"title\": \"Au UGLauRzANKMi\\rSutTIuzFSe　UKGnIZlQXMs\",\n    \"duration\": 9,\n    \"albumID\": 2689,\n    \"album\": {\n      \"albumID\": 9392,\n      \"title\": \"string\",\n      \"artist\": \"string\",\n      \"releaseDate\": \"1992-06-07\",\n      \"songs\": [\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        },\n        {\n          \"value\": \"<Circular reference to #/components/schemas/Song detected>\"\n        }\n      ]\n    }\n  }\n]"
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{bearerToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "/"
+		},
+		{
+			"key": "bearerToken",
+			"value": ""
+		},
+		{
+			"key": "songId",
+			"value": ""
+		},
+		{
+			"key": "songID",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

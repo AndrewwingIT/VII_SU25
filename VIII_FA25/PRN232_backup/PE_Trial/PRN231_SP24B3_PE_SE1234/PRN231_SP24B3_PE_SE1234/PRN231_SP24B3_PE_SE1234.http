@@ -1,0 +1,6 @@
+@PRN231_SP24B3_PE_SE1234_HostAddress = http://localhost:5034
+
+GET {{PRN231_SP24B3_PE_SE1234_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

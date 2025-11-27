@@ -1,0 +1,6 @@
+@PE_PRN232_FA25_NguyenDuyNam_BE_HostAddress = http://localhost:5287
+
+GET {{PE_PRN232_FA25_NguyenDuyNam_BE_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
